@@ -23,9 +23,14 @@ export function CustomerLayout() {
         <Container className="flex min-h-32 py-2 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-4 shrink-0">
             <BrandLogo size="lg" className="rounded-full mix-blend-multiply" />
-            <span className="font-display text-xl sm:text-2xl font-extrabold text-orange tracking-tight">
-              Sri Sai Fresh Foods
-            </span>
+            <div className="flex flex-col">
+              <span className="font-display text-2xl sm:text-3xl font-extrabold tracking-wide leading-none text-brown">
+                Sri Sai <span className="text-orange">Fresh Foods</span>
+              </span>
+              <span className="mt-1 text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-green">
+                Live Batters • Homemade Pickles & Podis
+              </span>
+            </div>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold">
