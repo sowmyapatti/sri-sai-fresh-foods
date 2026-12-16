@@ -1,0 +1,238 @@
+import type { Product, ProductCategory } from '../types/product';
+
+export interface CategoryInfo {
+  title: ProductCategory;
+  description: string;
+  image: string;
+  itemCount: number;
+}
+
+export const CATEGORIES: CategoryInfo[] = [
+  {
+    title: 'Fresh Batters',
+    description: 'Live-ground in our shop using traditional wet grinders for crispy dosas & fluffy idlis.',
+    image: 'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=800&q=80',
+    itemCount: 4,
+  },
+  {
+    title: 'Ready-made Foods',
+    description: 'Soft, handmade chapathis and flaky parotas ready to heat and serve.',
+    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80',
+    itemCount: 2,
+  },
+  {
+    title: 'Amaravathi Pickles',
+    description: 'Authentic 250g Andhra-style pickles crafted with sun-dried spices and cold-pressed oil.',
+    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    itemCount: 7,
+  },
+  {
+    title: 'Karam Podi',
+    description: 'Aromatic homemade spice powders — ₹50 per packet.',
+    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    itemCount: 7,
+  },
+];
+
+export const MOCK_PRODUCTS: Product[] = [
+  // 1. Fresh Batters
+  {
+    id: 'prod-dosa',
+    name: 'Dosa Batter',
+    slug: 'dosa-batter',
+    category: 'Fresh Batters',
+    description: 'Live-ground in our shop with soaked rice and urad dal for golden, crispy dosas.',
+    image: '/assets/dosa-batter.jpg',
+    gallery: [
+      '/assets/dosa-batter.jpg',
+      '/assets/grinder-machine.jpg',
+    ],
+    isFeatured: true,
+    isBestSeller: true,
+    variants: [{ id: 'v-dosa-1', label: 'Fresh Pack', price: 60, inStock: true }],
+  },
+  {
+    id: 'prod-idly',
+    name: 'Idly Batter',
+    slug: 'idly-batter',
+    category: 'Fresh Batters',
+    description: 'Light, airy, and soft idly batter ground live on our shop wet grinders.',
+    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80',
+    isFeatured: true,
+    isBestSeller: true,
+    variants: [{ id: 'v-idly-1', label: 'Fresh Pack', price: 70, inStock: true }],
+  },
+  {
+    id: 'prod-ragi-dosa',
+    name: 'Ragi Dosa Batter',
+    slug: 'ragi-dosa-batter',
+    category: 'Fresh Batters',
+    description: 'Wholesome finger millet dosa batter ground fresh in-shop, rich in calcium and fibre.',
+    image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=800&q=80',
+    variants: [{ id: 'v-ragi-1', label: 'Fresh Pack', price: 80, inStock: true }],
+  },
+  {
+    id: 'prod-vada',
+    name: 'Vada Batter',
+    slug: 'vada-batter',
+    category: 'Fresh Batters',
+    description: 'Thick, fluffy urad dal batter ground live in-shop for crispy medu vadas.',
+    image: 'https://images.unsplash.com/photo-1630409346824-4f0e7b080087?auto=format&fit=crop&w=800&q=80',
+    variants: [{ id: 'v-vada-1', label: 'Fresh Pack', price: 130, inStock: true }],
+  },
+
+  // 2. Ready-made Foods
+  {
+    id: 'prod-chapathi',
+    name: 'Ready-made Chapathi',
+    slug: 'ready-made-chapathi',
+    category: 'Ready-made Foods',
+    description: 'Soft, whole-wheat chapathis prepared fresh for quick heating at home.',
+    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80',
+    isFeatured: true,
+    variants: [{ id: 'v-chapathi-1', label: 'Pack', price: 80, inStock: true }],
+  },
+  {
+    id: 'prod-parota',
+    name: 'Ready-made Parota',
+    slug: 'ready-made-parota',
+    category: 'Ready-made Foods',
+    description: 'Layered, flaky parotas ready in 2 minutes on a hot tawa.',
+    image: 'https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=800&q=80',
+    variants: [{ id: 'v-parota-1', label: 'Pack', price: 100, inStock: true }],
+  },
+
+  // 3. Amaravathi Pickles (all 250g)
+  {
+    id: 'prod-pickle-mango',
+    name: 'Mango Pickle',
+    slug: 'mango-pickle',
+    category: 'Amaravathi Pickles',
+    description: 'Traditional Andhra Avakaya made with raw mangoes, mustard, and Guntur chilli.',
+    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    isFeatured: true,
+    isBestSeller: true,
+    variants: [{ id: 'v-mango-250', label: '250g', price: 70, inStock: true }],
+  },
+  {
+    id: 'prod-pickle-pandu-mirchi',
+    name: 'Pandu Mirchi Pickle',
+    slug: 'pandu-mirchi-pickle',
+    category: 'Amaravathi Pickles',
+    description: 'Fiery, authentic red chilli pickle crafted in traditional Amaravathi style.',
+    image: 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=800&q=80',
+    variants: [{ id: 'v-pandu-250', label: '250g', price: 70, inStock: true }],
+  },
+  {
+    id: 'prod-pickle-tomato',
+    name: 'Tomato Pickle',
+    slug: 'tomato-pickle',
+    category: 'Amaravathi Pickles',
+    description: 'Tangy, spiced sun-dried tomato pickle ideal with hot rice, dosa, or idly.',
+    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+    variants: [{ id: 'v-tomato-250', label: '250g', price: 70, inStock: true }],
+  },
+  {
+    id: 'prod-pickle-gongura',
+    name: 'Gongura Pickle',
+    slug: 'gongura-pickle',
+    category: 'Amaravathi Pickles',
+    description: 'Classic Andhra sorrel leaves pickle tempered with garlic and aromatic spices.',
+    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
+    variants: [{ id: 'v-gongura-250', label: '250g', price: 70, inStock: true }],
+  },
+  {
+    id: 'prod-pickle-gongura-pandu',
+    name: 'Gongura with Pandu Mirchi Pickle',
+    slug: 'gongura-with-pandu-mirchi-pickle',
+    category: 'Amaravathi Pickles',
+    description: 'Rich blend of tangy gongura leaves and spicy ripe red chillies.',
+    image: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=80',
+    variants: [{ id: 'v-gongura-pm-250', label: '250g', price: 70, inStock: true }],
+  },
+  {
+    id: 'prod-pickle-garlic',
+    name: 'Garlic Pickle',
+    slug: 'garlic-pickle',
+    category: 'Amaravathi Pickles',
+    description: 'Bold, flavourful garlic pickle aged in cold-pressed oil and traditional spices.',
+    image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    variants: [{ id: 'v-garlic-250', label: '250g', price: 100, inStock: true }],
+  },
+  {
+    id: 'prod-pickle-chicken',
+    name: 'Chicken Pickle',
+    slug: 'chicken-pickle',
+    category: 'Amaravathi Pickles',
+    description: 'Homestyle Andhra boneless chicken pickle slow-cooked with aromatic spices.',
+    image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80',
+    variants: [{ id: 'v-chicken-250', label: '250g', price: 140, inStock: true }],
+  },
+
+  // 4. Karam Podi (each packet ₹50)
+  {
+    id: 'prod-podi-nalla',
+    name: 'Nalla Karam',
+    slug: 'nalla-karam',
+    category: 'Karam Podi',
+    description: 'Traditional roasted black spice podi for hot idlis, dosas, and steamed rice.',
+    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    variants: [{ id: 'v-nalla-1', label: '1 Packet', price: 50, inStock: true }],
+  },
+  {
+    id: 'prod-podi-kandi',
+    name: 'Kandi Karam',
+    slug: 'kandi-karam',
+    category: 'Karam Podi',
+    description: 'Roasted toor dal spice powder — classic with hot rice and ghee.',
+    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    variants: [{ id: 'v-kandi-1', label: '1 Packet', price: 50, inStock: true }],
+  },
+  {
+    id: 'prod-podi-idly',
+    name: 'Idly Karam',
+    slug: 'idly-karam',
+    category: 'Karam Podi',
+    description: 'Classic roasted lentil and red chilli powder for soft idlis and crispy dosas.',
+    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    isFeatured: true,
+    isBestSeller: true,
+    variants: [{ id: 'v-idlyk-1', label: '1 Packet', price: 50, inStock: true }],
+  },
+  {
+    id: 'prod-podi-papulu',
+    name: 'Papulu Podi',
+    slug: 'papulu-podi',
+    category: 'Karam Podi',
+    description: 'Nutty, mildly spiced roasted gram podi loved by all age groups.',
+    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    variants: [{ id: 'v-papulu-1', label: '1 Packet', price: 50, inStock: true }],
+  },
+  {
+    id: 'prod-podi-groundnut',
+    name: 'Groundnut Podi',
+    slug: 'groundnut-podi',
+    category: 'Karam Podi',
+    description: 'Crunchy roasted peanut and red chilli podi for rice, rotis, and tiffins.',
+    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    variants: [{ id: 'v-groundnut-1', label: '1 Packet', price: 50, inStock: true }],
+  },
+  {
+    id: 'prod-podi-kariveypaku',
+    name: 'Kariveypaku Podi',
+    slug: 'kariveypaku-podi',
+    category: 'Karam Podi',
+    description: 'Fragrant curry leaf spice powder packed with natural aroma and iron.',
+    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    variants: [{ id: 'v-kariveypaku-1', label: '1 Packet', price: 50, inStock: true }],
+  },
+  {
+    id: 'prod-podi-mungagaku',
+    name: 'Mungagaku Podi',
+    slug: 'mungagaku-podi',
+    category: 'Karam Podi',
+    description: 'Nutritious drumstick leaf (moringa) spice powder for everyday meals.',
+    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    variants: [{ id: 'v-mungagaku-1', label: '1 Packet', price: 50, inStock: true }],
+  },
+];
