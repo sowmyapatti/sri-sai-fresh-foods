@@ -156,7 +156,7 @@ export const MOCK_PRODUCTS: Product[] = [
     slug: 'garlic-pickle',
     category: 'Amaravathi Pickles',
     description: 'Bold, flavourful garlic pickle aged in cold-pressed oil and traditional spices.',
-    image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/garlic-pickle.avif',
     variants: [{ id: 'v-garlic-250', label: '250g', price: 100, inStock: true }],
   },
   {
