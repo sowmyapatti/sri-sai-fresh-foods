@@ -18,6 +18,13 @@ app.use(cors({ origin: env.corsOrigin }));
 app.use(morgan('dev'));
 app.use(express.json({ limit: '10mb' }));
 
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Sri Sai Fresh Foods Backend API is running',
+  });
+});
+
 app.use('/api/health', healthRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
