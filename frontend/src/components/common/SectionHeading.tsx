@@ -16,7 +16,7 @@ export function SectionHeading({
   return (
     <div className={`max-w-2xl ${alignClass}`}>
       {eyebrow && (
-        <span className="inline-block text-xs font-semibold uppercase tracking-widest text-orange mb-2">
+        <span className="inline-block rounded-full bg-orange/15 px-4 py-1.5 text-sm font-extrabold uppercase tracking-widest text-orange-dark mb-3">
           {eyebrow}
         </span>
       )}
