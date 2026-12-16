@@ -5,10 +5,11 @@ import { SectionHeading } from '../common/SectionHeading';
 import { ProductCard } from '../products/ProductCard';
 import { Button } from '../common/Button';
 import { adminStorage } from '../../utils/adminStorage';
+import { useSyncedData } from '../../hooks/useSyncedData';
 
 export function BestSellingSection() {
-  const bestSellers = adminStorage
-    .getProducts()
+  const allProducts = useSyncedData(adminStorage.getProducts);
+  const bestSellers = allProducts
     .filter((p) => p.isFeatured && p.published !== false)
     .slice(0, 4);
 

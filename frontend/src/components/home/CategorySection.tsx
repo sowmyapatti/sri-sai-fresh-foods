@@ -4,13 +4,14 @@ import { SectionHeading } from '../common/SectionHeading';
 import { CategoryCard } from '../products/CategoryCard';
 import { CATEGORIES } from '../../data/mockProducts';
 import { adminStorage } from '../../utils/adminStorage';
+import { useSyncedData } from '../../hooks/useSyncedData';
 import { useAppDispatch } from '../../hooks/useAppRedux';
 import { setSelectedCategory } from '../../features/products/productsSlice';
 
 export function CategorySection() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const categories = adminStorage.getCategories();
+  const categories = useSyncedData(adminStorage.getCategories);
 
   const handleCategoryClick = (category: typeof CATEGORIES[number]['title']) => {
     dispatch(setSelectedCategory(category));

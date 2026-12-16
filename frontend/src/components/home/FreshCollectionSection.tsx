@@ -3,6 +3,7 @@ import { Container } from '../common/Container';
 import { SectionHeading } from '../common/SectionHeading';
 import { ProductCard } from '../products/ProductCard';
 import { adminStorage } from '../../utils/adminStorage';
+import { useSyncedData } from '../../hooks/useSyncedData';
 import type { ProductCategory } from '../../types/product';
 
 const TABS: Array<ProductCategory | 'All'> = [
@@ -16,7 +17,8 @@ const TABS: Array<ProductCategory | 'All'> = [
 export function FreshCollectionSection() {
   const [activeTab, setActiveTab] = useState<ProductCategory | 'All'>('All');
 
-  const allProducts = adminStorage.getProducts().filter((p) => p.published !== false);
+  const syncedProducts = useSyncedData(adminStorage.getProducts);
+  const allProducts = syncedProducts.filter((p) => p.published !== false);
   const filtered =
     activeTab === 'All'
       ? allProducts.slice(0, 8)

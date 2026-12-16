@@ -7,12 +7,13 @@ import { Button } from '../../components/common/Button';
 import { EmptyState } from '../../components/common/EmptyState';
 import { ProductCard } from '../../components/products/ProductCard';
 import { adminStorage } from '../../utils/adminStorage';
+import { useSyncedData } from '../../hooks/useSyncedData';
 import { getWhatsAppEnquiryUrl } from '../../data/storeConfig';
 
 export function ProductDetailsPage() {
   const { slug } = useParams<{ slug: string }>();
 
-  const allProducts = adminStorage.getProducts();
+  const allProducts = useSyncedData(adminStorage.getProducts);
   const product = allProducts.find((p) => p.slug === slug);
 
   const [selectedVariantId, setSelectedVariantId] = useState(

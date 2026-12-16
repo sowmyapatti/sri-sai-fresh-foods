@@ -6,6 +6,7 @@ import { SectionHeading } from '../common/SectionHeading';
 import { Badge } from '../common/Badge';
 import { type GalleryCategory } from '../../data/mockGallery';
 import { adminStorage } from '../../utils/adminStorage';
+import { useSyncedData } from '../../hooks/useSyncedData';
 
 const GALLERY_CATEGORIES: GalleryCategory[] = [
   'All',
@@ -20,7 +21,7 @@ export function PhotoGallerySection() {
   const [selectedCategory, setSelectedCategory] = useState<GalleryCategory>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const galleryItems = adminStorage.getGallery();
+  const galleryItems = useSyncedData(adminStorage.getGallery);
   const filteredItems =
     selectedCategory === 'All'
       ? galleryItems

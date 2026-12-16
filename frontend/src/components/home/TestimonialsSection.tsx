@@ -2,6 +2,7 @@ import { Star, Quote } from 'lucide-react';
 import { Container } from '../common/Container';
 import { SectionHeading } from '../common/SectionHeading';
 import { adminStorage } from '../../utils/adminStorage';
+import { useSyncedData } from '../../hooks/useSyncedData';
 
 export interface Testimonial {
   id: string;
@@ -12,7 +13,7 @@ export interface Testimonial {
 }
 
 export function TestimonialsSection() {
-  const testimonials = adminStorage.getTestimonials();
+  const testimonials = useSyncedData(adminStorage.getTestimonials);
   return (
     <section className="py-16 sm:py-20 bg-cream">
       <Container>
