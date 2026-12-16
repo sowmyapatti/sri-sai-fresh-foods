@@ -20,9 +20,9 @@ export function CustomerLayout() {
 
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-brown/10 bg-cream/95 backdrop-blur">
-        <Container className="flex h-24 items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-3 shrink-0">
-            <BrandLogo size="md" />
+        <Container className="flex min-h-32 py-2 items-center justify-between gap-4">
+          <Link to="/" className="flex items-center gap-4 shrink-0">
+            <BrandLogo size="lg" className="rounded-full mix-blend-multiply" />
             <span className="font-display text-xl sm:text-2xl font-extrabold text-orange tracking-tight">
               Sri Sai Fresh Foods
             </span>
