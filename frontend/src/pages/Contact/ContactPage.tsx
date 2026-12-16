@@ -11,7 +11,6 @@ import { Container } from '../../components/common/Container';
 import { SectionHeading } from '../../components/common/SectionHeading';
 import { Button } from '../../components/common/Button';
 import { STORE_CONFIG, getWhatsAppEnquiryUrl } from '../../data/storeConfig';
-import { adminStorage } from '../../utils/adminStorage';
 
 export function ContactPage() {
   const directionsUrl = STORE_CONFIG.googleMapsUrl;
