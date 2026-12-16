@@ -14,7 +14,7 @@ import storeRoutes from './routes/storeRoutes';
 const app = express();
 
 app.use(helmet());
-app.use(cors({ origin: env.corsOrigin }));
+app.use(cors({ origin: true }));
 app.use(morgan('dev'));
 app.use(express.json({ limit: '10mb' }));
 

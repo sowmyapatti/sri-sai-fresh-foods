@@ -21,13 +21,33 @@ export async function syncAllFromBackend() {
     ]);
 
     if (prodRes.status === 'fulfilled' && prodRes.value.data?.data?.length) {
-      adminStorage.saveProducts(prodRes.value.data.data);
+      const remote = prodRes.value.data.data;
+      const local = adminStorage.getProducts();
+      const merged = local.map((item) => {
+        const match = remote.find((r) => r.slug === item.slug || String(r.id) === String(item.id));
+        return match ? { ...item, ...match } : item;
+      });
+      const extra = remote.filter((r) => !local.some((l) => l.slug === r.slug || String(l.id) === String(r.id)));
+      adminStorage.saveProducts([...extra, ...merged]);
     }
     if (catRes.status === 'fulfilled' && catRes.value.data?.data?.length) {
-      adminStorage.saveCategories(catRes.value.data.data);
+      const remote = catRes.value.data.data;
+      const local = adminStorage.getCategories();
+      const merged = local.map((item) => {
+        const match = remote.find((r) => r.title === item.title);
+        return match ? { ...item, ...match } : item;
+      });
+      adminStorage.saveCategories(merged);
     }
     if (galRes.status === 'fulfilled' && galRes.value.data?.data?.length) {
-      adminStorage.saveGallery(galRes.value.data.data);
+      const remote = galRes.value.data.data;
+      const local = adminStorage.getGallery();
+      const merged = local.map((item) => {
+        const match = remote.find((r) => r.title === item.title || String(r.id) === String(item.id));
+        return match ? { ...item, ...match } : item;
+      });
+      const extra = remote.filter((r) => !local.some((l) => l.title === r.title || String(l.id) === String(r.id)));
+      adminStorage.saveGallery([...extra, ...merged]);
     }
     if (testRes.status === 'fulfilled' && testRes.value.data?.data?.length) {
       adminStorage.saveTestimonials(testRes.value.data.data);
