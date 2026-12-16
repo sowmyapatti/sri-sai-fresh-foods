@@ -28,9 +28,22 @@ router.post('/', async (req, res, next) => {
 router.put('/:id', async (req, res, next) => {
   try {
     const { title, category, image } = req.body;
+    const numericId = Number(req.params.id);
+
+    if (Number.isInteger(numericId) && numericId > 0) {
+      const { rows } = await pool.query(
+        'UPDATE gallery SET title = $1, category = $2, image = $3 WHERE id = $4 RETURNING *',
+        [title, category, image, numericId]
+      );
+      if (rows[0]) {
+        res.json({ success: true, data: rows[0] });
+        return;
+      }
+    }
+
     const { rows } = await pool.query(
-      'UPDATE gallery SET title = $1, category = $2, image = $3 WHERE id = $4 RETURNING *',
-      [title, category, image, req.params.id]
+      'INSERT INTO gallery (title, category, image) VALUES ($1, $2, $3) RETURNING *',
+      [title, category, image]
     );
     res.json({ success: true, data: rows[0] });
   } catch (err) {
