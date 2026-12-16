@@ -28,7 +28,7 @@ export function HeroSection() {
             </h1>
 
             <p className="text-base sm:text-lg text-brown-light leading-relaxed max-w-xl">
-              We grind live batters fresh in our shop on traditional wet grinders. Discover fresh batters, ready-made chapathis & parotas, Amaravathi pickles, and homemade karam podis.
+              We grind live batters fresh in our shop on traditional wet grinders. Discover fresh batters, ready-made chapathis & parotas, Amaravathi pickles, and homemade karam podis from <span className="font-bold text-orange">Sri Sai Fresh Foods</span>.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">

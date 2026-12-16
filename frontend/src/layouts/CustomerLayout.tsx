@@ -23,6 +23,9 @@ export function CustomerLayout() {
         <Container className="flex h-18 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3 shrink-0">
             <BrandLogo size="sm" />
+            <span className="font-display text-lg sm:text-xl font-bold text-orange tracking-tight">
+              Sri Sai Fresh Foods
+            </span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold">

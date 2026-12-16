@@ -33,7 +33,7 @@ export function AboutPage() {
               Live Wet Grinding & Authentic Homemade Taste
             </h2>
             <p className="text-brown-light leading-relaxed">
-              At <strong>{STORE_CONFIG.businessName}</strong>, we believe great South Indian food begins with pure, freshly ground ingredients. Located opposite to Friday Market Road in Balaji Nagar, Kukatpally, our shop features traditional wet grinders where we prepare <strong>live dosa, idly, ragi dosa, and vada batters</strong> right in front of our customers.
+              At <strong className="text-orange">{STORE_CONFIG.businessName}</strong>, we believe great South Indian food begins with pure, freshly ground ingredients. Located opposite to Friday Market Road in Balaji Nagar, Kukatpally, our shop features traditional wet grinders where we prepare <strong>live dosa, idly, ragi dosa, and vada batters</strong> right in front of our customers.
             </p>
             <p className="text-brown-light leading-relaxed">
               Alongside our live batters, we offer soft ready-made chapathis and parotas, 250g jars of traditional Amaravathi pickles (Mango, Pandu Mirchi, Tomato, Gongura, Garlic, and Chicken), and freshly roasted Karam Podis.
