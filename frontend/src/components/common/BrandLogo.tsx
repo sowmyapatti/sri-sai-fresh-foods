@@ -25,7 +25,7 @@ export function BrandLogo({ className = '', size = 'md' }: BrandLogoProps) {
   return (
     <img
       src="/assets/logo.png"
-      alt="Sri Sai Fresh Foods Logo"
+      alt="Sri Sai Fresh Foods"
       onError={() => setImgError(true)}
       className={`object-contain select-none ${sizeClasses[size]} ${className}`}
     />
