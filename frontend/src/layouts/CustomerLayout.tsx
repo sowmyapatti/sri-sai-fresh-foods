@@ -101,6 +101,9 @@ export function CustomerLayout() {
               <p className="text-sm text-cream/80 leading-relaxed">
                 Authentic homemade batters, ready-made foods, Amaravathi pickles, and karam podi crafted fresh daily in Hyderabad.
               </p>
+              <p className="text-xs font-semibold text-orange">
+                Proprietor: Pathi Venkata Subbaiah
+              </p>
             </div>
 
             <div>
